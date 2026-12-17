@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPS WORLD GIS</title>
+
+    <!-- MapLibre -->
+    <link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">FPS</span>
+            <div>
+                <h1>FPS WORLD GIS</h1>
+                <p>GLOBAL FPS GAME ANALYSIS</p>
+            </div>
+        </div>
+
+        <div class="header-status">
+            <span class="status-dot"></span>
+            GIS ANALYSIS SYSTEM
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="sidebar">
+
+            <h2>ANALYSIS SETTINGS</h2>
+
+            <div class="setting-group">
+                <label for="gameSelect">GAME</label>
+                <select id="gameSelect">
+                    <option value="valorant">VALORANT</option>
+                    <option value="cs2">Counter-Strike 2</option>
+                    <option value="apex">Apex Legends</option>
+                    <option value="overwatch">Overwatch 2</option>
+                    <option value="r6">Rainbow Six Siege</option>
+                    <option value="cod">Call of Duty</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label for="platformSelect">PLATFORM</label>
+                <select id="platformSelect">
+                    <option value="pc">PC</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label for="analysisSelect">ANALYSIS</label>
+                <select id="analysisSelect">
+                    <option value="players">PLAYER DISTRIBUTION</option>
+                    <option value="teams">PRO TEAM DISTRIBUTION</option>
+                    <option value="ranking">COUNTRY RANKING</option>
+                    <option value="continent">CONTINENT COMPARISON</option>
+                </select>
+            </div>
+
+            <button id="searchButton">START ANALYSIS</button>
+
+            <div class="sidebar-info">
+                <h3>ABOUT THIS PROJECT</h3>
+                <p>
+                    FPSゲームのプレイヤーやプロチームの
+                    世界的な分布を地図上で分析するGISシステム。
+                </p>
+            </div>
+
+        </section>
+
+        <section class="map-section">
+
+            <div class="map-heading">
+                <div>
+                    <h2>WORLD MAP</h2>
+                    <p>GLOBAL DISTRIBUTION ANALYSIS</p>
+                </div>
+                <span class="map-label">WORLD VIEW</span>
+            </div>
+
+            <div id="map"></div>
+
+            <div class="map-footer">
+                <span>FPS WORLD GIS</span>
+                <span>DATA-BASED ANALYSIS</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>FPS WORLD GIS © 2026</p>
+    </footer>
+
+    <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+
+<script src="js/map.js"></script>
+<script src="js/teams.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
