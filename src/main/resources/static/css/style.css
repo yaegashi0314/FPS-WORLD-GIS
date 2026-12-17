@@ -1,0 +1,432 @@
+
+/* =========================
+   FPS WORLD GIS
+   Main Design
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080d16;
+    color: #e8edf5;
+    font-family: "Segoe UI", "Yu Gothic", sans-serif;
+    min-height: 100vh;
+}
+
+/* Header */
+
+.header {
+    height: 85px;
+    padding: 0 35px;
+    background: #101827;
+    border-bottom: 1px solid #26344a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    background: #00a8ff;
+    color: #06111d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.logo h1 {
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+.logo p {
+    color: #71839c;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.header-status {
+    color: #9aabc1;
+    font-size: 12px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #00df9a;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00df9a;
+}
+
+/* Main Layout */
+
+.main-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    padding: 25px;
+    min-height: calc(100vh - 135px);
+}
+
+/* Sidebar */
+
+.sidebar {
+    background: #101827;
+    border: 1px solid #26344a;
+    border-radius: 10px;
+    padding: 22px;
+    height: fit-content;
+}
+
+.sidebar h2 {
+    font-size: 13px;
+    color: #00a8ff;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.setting-group {
+    margin-bottom: 25px;
+}
+
+.setting-group label {
+    display: block;
+    color: #899bb3;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.setting-group select {
+    width: 100%;
+    padding: 13px;
+    background: #080f1c;
+    color: #e8edf5;
+    border: 1px solid #34445c;
+    border-radius: 6px;
+    outline: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.setting-group select:focus {
+    border-color: #00a8ff;
+}
+
+#searchButton {
+    width: 100%;
+    padding: 15px;
+    background: #008bd2;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#searchButton:hover {
+    background: #00a8ff;
+    box-shadow: 0 0 15px #008bd255;
+}
+
+.sidebar-info {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #26344a;
+}
+
+.sidebar-info h3 {
+    color: #00a8ff;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.sidebar-info p {
+    color: #899bb3;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Map Section */
+
+.map-section {
+    background: #101827;
+    border: 1px solid #26344a;
+    border-radius: 10px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.map-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.map-heading h2 {
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.map-heading p {
+    color: #71839c;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-top: 6px;
+}
+
+.map-label {
+    color: #00a8ff;
+    border: 1px solid #00a8ff55;
+    padding: 7px 12px;
+    border-radius: 4px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#map {
+    width: 100%;
+    min-height: 500px;
+    flex: 1;
+    background: #0b1421;
+    border: 1px solid #26344a;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.map-footer {
+    display: flex;
+    justify-content: space-between;
+    color: #64758d;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+
+/* Footer */
+
+footer {
+    height: 50px;
+    border-top: 1px solid #26344a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #64758d;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+    .main-container {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    #map {
+        min-height: 400px;
+    }
+
+    .header {
+        padding: 0 15px;
+    }
+
+    .header-status {
+        display: none;
+    }
+}
+
+@media (max-width: 450px) {
+    .logo h1 {
+        font-size: 16px;
+    }
+
+    .logo-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .map-section {
+        padding: 12px;
+    }
+}
+
+/* Analysis Result */
+
+.result-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 15px 0;
+}
+
+.result-item span {
+    color: #71839c;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.result-item strong {
+    color: #e8edf5;
+    font-size: 13px;
+}
+
+.result-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 12px;
+    background: #0b1d2c;
+    border: 1px solid #087db5;
+    border-radius: 5px;
+    color: #00a8ff;
+    font-size: 11px;
+}
+
+.data-notice {
+    margin-top: 15px;
+    color: #899bb3;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   Team Map Markers
+===================================== */
+
+.team-marker {
+    width: 17px;
+    height: 17px;
+    background: #00a8ff;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #00a8ff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.team-marker:hover {
+    transform: scale(1.5);
+    background: #00df9a;
+}
+
+/* Team Popup */
+
+.team-popup {
+    color: #182333;
+    min-width: 180px;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.team-popup h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.team-popup p {
+    font-size: 12px;
+    margin: 6px 0;
+}
+
+.team-popup small {
+    display: block;
+    margin-top: 10px;
+    color: #d97706;
+    font-size: 10px;
+}
+
+/* =====================================
+   COUNTRY RANKING
+===================================== */
+
+.ranking-panel {
+    margin-top: 25px;
+    padding: 18px;
+    background: #101d2e;
+    border: 1px solid #1e3853;
+    border-radius: 8px;
+}
+
+.ranking-panel h3 {
+    color: #00a8ff;
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.ranking-subtitle {
+    color: #8194ad;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.ranking-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 5px;
+    border-bottom: 1px solid #26364a;
+}
+
+.ranking-number {
+    color: #00a8ff;
+    font-weight: bold;
+    width: 28px;
+}
+
+.ranking-country {
+    color: #e8edf5;
+    font-size: 12px;
+    flex: 1;
+}
+
+.ranking-count {
+    color: #00df9a;
+    font-size: 11px;
+}
+
+.ranking-empty {
+    color: #899bb3;
+    font-size: 12px;
+    padding: 15px 0;
+}
+
+.ranking-notice {
+    color: #71839c;
+    font-size: 10px;
+    margin-top: 15px;
+    line-height: 1.6;
+}
