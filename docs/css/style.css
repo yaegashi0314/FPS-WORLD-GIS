@@ -1,275 +1,990 @@
 
-/* =========================
+/* ==========================================
    FPS WORLD GIS
    Main Design
-========================= */
+========================================== */
+
+
+/* ==========================================
+   BASIC SETTINGS
+========================================== */
 
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
+html,
 body {
-    background: #080d16;
-    color: #e8edf5;
-    font-family: "Segoe UI", "Yu Gothic", sans-serif;
-    min-height: 100vh;
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
 }
 
-/* Header */
+body {
+    font-family:
+        "Segoe UI",
+        "Yu Gothic",
+        "Meiryo",
+        sans-serif;
+
+    background: #080d16;
+    color: #e8f0fa;
+
+    overflow-x: hidden;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
 
 .header {
-    height: 85px;
-    padding: 0 35px;
-    background: #101827;
-    border-bottom: 1px solid #26344a;
+    width: 100%;
+    height: 78px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    padding: 0 32px;
+
+    background: #101827;
+    border-bottom: 1px solid #1d2b3e;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 14px;
 }
 
 .logo-icon {
     width: 48px;
     height: 48px;
-    background: #00a8ff;
-    color: #06111d;
+
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #00a8ff,
+        #0055cc
+    );
+
+    color: white;
+
     font-size: 17px;
-    font-weight: bold;
-    border-radius: 8px;
+    font-weight: 900;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 18px rgba(0, 168, 255, 0.25);
 }
 
 .logo h1 {
+    margin: 0;
+
     font-size: 21px;
-    letter-spacing: 2px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
 }
 
 .logo p {
-    color: #71839c;
+    margin: 4px 0 0;
+
+    color: #71849c;
+
     font-size: 10px;
     letter-spacing: 2px;
-    margin-top: 5px;
 }
 
 .header-status {
-    color: #9aabc1;
-    font-size: 12px;
-    letter-spacing: 1px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
+
+    color: #9eb2ca;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
 }
 
 .status-dot {
     width: 8px;
     height: 8px;
-    background: #00df9a;
+
     border-radius: 50%;
-    box-shadow: 0 0 10px #00df9a;
+
+    background: #00d68f;
+
+    box-shadow:
+        0 0 10px rgba(0, 214, 143, 0.7);
 }
 
-/* Main Layout */
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
 
 .main-container {
+    width: 100%;
+    min-height: calc(100vh - 125px);
+
     display: grid;
-    grid-template-columns: 280px 1fr;
+
+    grid-template-columns: 290px minmax(0, 1fr);
+
     gap: 20px;
-    padding: 25px;
-    min-height: calc(100vh - 135px);
+
+    padding: 22px;
 }
 
-/* Sidebar */
+
+/* ==========================================
+   SIDEBAR
+========================================== */
 
 .sidebar {
-    background: #101827;
-    border: 1px solid #26344a;
-    border-radius: 10px;
+    min-width: 0;
+
     padding: 22px;
-    height: fit-content;
+
+    background: #101827;
+
+    border: 1px solid #1d2b3e;
+
+    border-radius: 12px;
+
+    align-self: start;
 }
 
-.sidebar h2 {
-    font-size: 13px;
+.sidebar > h2 {
+    margin: 0 0 25px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #26364b;
+
     color: #00a8ff;
-    letter-spacing: 2px;
-    margin-bottom: 30px;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
 }
+
+
+/* ==========================================
+   SETTING GROUP
+========================================== */
 
 .setting-group {
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .setting-group label {
     display: block;
-    color: #899bb3;
+
+    margin-bottom: 9px;
+
+    color: #8fa5bd;
+
     font-size: 11px;
-    letter-spacing: 1.5px;
-    margin-bottom: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.3px;
 }
 
 .setting-group select {
     width: 100%;
-    padding: 13px;
+    height: 43px;
+
+    padding: 0 12px;
+
     background: #080f1c;
-    color: #e8edf5;
-    border: 1px solid #34445c;
+
+    border: 1px solid #2a3b52;
+
     border-radius: 6px;
-    outline: none;
+
+    color: #e8f0fa;
+
     font-size: 13px;
+
+    outline: none;
+
     cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.setting-group select:hover {
+    border-color: #00a8ff;
 }
 
 .setting-group select:focus {
     border-color: #00a8ff;
+
+    box-shadow:
+        0 0 0 2px rgba(0, 168, 255, 0.12);
 }
+
+.setting-group option {
+    background: #101827;
+    color: #e8f0fa;
+}
+
+
+/* ==========================================
+   SEARCH BUTTON
+========================================== */
 
 #searchButton {
     width: 100%;
-    padding: 15px;
-    background: #008bd2;
+    min-height: 46px;
+
+    margin-top: 5px;
+
+    background: linear-gradient(
+        135deg,
+        #0099ee,
+        #0060c9
+    );
+
     border: none;
-    border-radius: 6px;
+
+    border-radius: 7px;
+
     color: white;
+
     font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
+    font-weight: 900;
+
+    letter-spacing: 1.3px;
+
     cursor: pointer;
+
     transition: 0.2s;
+
+    box-shadow:
+        0 4px 15px rgba(0, 115, 220, 0.2);
 }
 
 #searchButton:hover {
-    background: #00a8ff;
-    box-shadow: 0 0 15px #008bd255;
+    filter: brightness(1.15);
+
+    transform: translateY(-1px);
 }
 
+#searchButton:active {
+    transform: translateY(0);
+}
+
+
+/* ==========================================
+   SIDEBAR INFORMATION
+========================================== */
+
 .sidebar-info {
-    margin-top: 35px;
-    padding-top: 25px;
-    border-top: 1px solid #26344a;
+    margin-top: 25px;
+
+    padding: 16px;
+
+    background: #0b1422;
+
+    border: 1px solid #1e3047;
+
+    border-radius: 8px;
 }
 
 .sidebar-info h3 {
+    margin: 0 0 12px;
+
     color: #00a8ff;
+
     font-size: 11px;
-    letter-spacing: 1px;
-    margin-bottom: 12px;
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
 }
 
 .sidebar-info p {
-    color: #899bb3;
+    margin: 0;
+
+    color: #a1b2c7;
+
     font-size: 12px;
+
     line-height: 1.8;
 }
 
-/* Map Section */
 
-.map-section {
-    background: #101827;
-    border: 1px solid #26344a;
-    border-radius: 10px;
-    padding: 22px;
+/* ==========================================
+   COUNTRY INFORMATION
+========================================== */
+
+.country-info {
+    margin-top: 20px;
+
+    padding: 17px;
+
+    background: #0b1422;
+
+    border: 1px solid #29415d;
+
+    border-radius: 8px;
+}
+
+.country-info[hidden],
+.player-legend[hidden] {
+    display: none !important;
+}
+
+.country-info h3 {
+    margin: 0 0 16px;
+
+    color: #00a8ff;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+}
+
+.country-info-content {
     display: flex;
     flex-direction: column;
-    min-width: 0;
+
+    gap: 14px;
 }
+
+.result-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    padding-bottom: 11px;
+
+    border-bottom: 1px solid #203047;
+}
+
+.result-item:last-child {
+    padding-bottom: 0;
+
+    border-bottom: none;
+}
+
+.result-item span {
+    color: #7188a3;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+.result-item strong {
+    color: #e8f0fa;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   MAP SECTION
+========================================== */
+
+.map-section {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px;
+
+    background: #101827;
+
+    border: 1px solid #1d2b3e;
+
+    border-radius: 12px;
+}
+
+
+/* ==========================================
+   MAP HEADING
+========================================== */
 
 .map-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 18px;
+
+    gap: 15px;
+
+    margin-bottom: 16px;
 }
 
 .map-heading h2 {
+    margin: 0;
+
+    color: #e8f0fa;
+
     font-size: 17px;
-    letter-spacing: 2px;
+    font-weight: 900;
+
+    letter-spacing: 1.3px;
 }
 
 .map-heading p {
-    color: #71839c;
+    margin: 5px 0 0;
+
+    color: #70859f;
+
     font-size: 10px;
+
     letter-spacing: 1.5px;
-    margin-top: 6px;
 }
 
 .map-label {
-    color: #00a8ff;
-    border: 1px solid #00a8ff55;
     padding: 7px 12px;
-    border-radius: 4px;
+
+    background: rgba(0, 168, 255, 0.1);
+
+    border: 1px solid rgba(0, 168, 255, 0.3);
+
+    border-radius: 5px;
+
+    color: #00a8ff;
+
     font-size: 10px;
+    font-weight: 800;
+
     letter-spacing: 1px;
+
+    white-space: nowrap;
 }
+
+
+/* ==========================================
+   MAP
+========================================== */
 
 #map {
     width: 100%;
-    min-height: 500px;
+    min-height: 520px;
+
     flex: 1;
-    background: #0b1421;
-    border: 1px solid #26344a;
-    border-radius: 7px;
+
     overflow: hidden;
+
+    background: #09111e;
+
+    border: 1px solid #26364b;
+
+    border-radius: 8px;
 }
+
+
+/* ==========================================
+   PLAYER LEGEND
+========================================== */
+
+.player-legend {
+    margin-top: 18px;
+
+    padding: 17px;
+
+    background: #0b1422;
+
+    border: 1px solid #263950;
+
+    border-radius: 8px;
+}
+
+.legend-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+}
+
+.legend-header h3 {
+    margin: 0;
+
+    color: #e8f0fa;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.legend-header span {
+    color: #00a8ff;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   GRADIENT BAR
+========================================== */
+
+.legend-gradient {
+    width: 100%;
+    height: 15px;
+
+    background: linear-gradient(
+        to right,
+        #ff3030,
+        #e0008a,
+        #7900ff
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 4px;
+}
+
+.legend-labels {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 7px;
+
+    color: #91a5bc;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   NO DATA LEGEND
+========================================== */
+
+.legend-description {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 14px;
+
+    color: #8799af;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+.legend-color {
+    display: inline-block;
+
+    width: 13px;
+    height: 13px;
+
+    border-radius: 3px;
+}
+
+.legend-color.unknown {
+    background: #596575;
+
+    border: 1px solid #8995a5;
+}
+
+
+/* ==========================================
+   DATA NOTICE
+========================================== */
+
+.data-notice {
+    margin: 14px 0 0;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #24354a;
+
+    color: #8498b1;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   MAP FOOTER
+========================================== */
 
 .map-footer {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    color: #64758d;
+
+    gap: 10px;
+
+    margin-top: 13px;
+
+    color: #61758e;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+}
+
+
+/* ==========================================
+   MAPLIBRE POPUP
+========================================== */
+
+.maplibregl-popup-content {
+    padding: 14px 16px !important;
+
+    background: #101827 !important;
+
+    border: 1px solid #2b405a;
+
+    border-radius: 8px !important;
+
+    color: #e8f0fa !important;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.4) !important;
+}
+
+.maplibregl-popup-tip {
+    border-top-color: #101827 !important;
+    border-bottom-color: #101827 !important;
+}
+
+.maplibregl-popup-close-button {
+    color: #a9bdd3 !important;
+
+    font-size: 18px !important;
+}
+
+.map-popup-title {
+    margin-bottom: 9px;
+
+    color: #00a8ff;
+
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.map-popup-row {
+    margin-top: 6px;
+
+    color: #c0cede;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   MAPLIBRE CONTROLS
+========================================== */
+
+.maplibregl-ctrl-group {
+    overflow: hidden;
+
+    background: #101827 !important;
+
+    border: 1px solid #34465d !important;
+}
+
+.maplibregl-ctrl-group button {
+    background-color: #101827 !important;
+}
+
+.maplibregl-ctrl-group button span {
+    filter: invert(1);
+}
+
+.maplibregl-ctrl-attrib {
+    background: rgba(16, 24, 39, 0.85) !important;
+
+    color: #a9bdd3 !important;
+}
+
+.maplibregl-ctrl-attrib a {
+    color: #00a8ff !important;
+}
+
+
+/* ==========================================
+   TEAM MARKERS
+========================================== */
+
+.team-marker {
+    cursor: pointer;
+
+    transition: transform 0.2s;
+}
+
+.team-marker:hover {
+    transform: scale(1.15);
+}
+
+.team-marker-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    background: #00a8ff;
+
+    border: 2px solid white;
+
+    border-radius: 50%;
+
+    color: white;
+
     font-size: 10px;
+    font-weight: 900;
+
+    box-shadow:
+        0 0 12px rgba(0, 168, 255, 0.6);
+}
+
+
+/* ==========================================
+   TEAM FILTERS
+========================================== */
+
+.team-filters {
+    margin-top: 20px;
+
+    padding: 15px;
+
+    background: #0b1422;
+
+    border: 1px solid #263950;
+
+    border-radius: 8px;
+}
+
+.team-filters h3 {
+    margin: 0 0 13px;
+
+    color: #00a8ff;
+
+    font-size: 11px;
+    font-weight: 800;
+
     letter-spacing: 1px;
+}
+
+.team-filter-item {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 10px;
+
+    color: #a9bdd3;
+
+    font-size: 12px;
+}
+
+.team-filter-item:last-child {
+    margin-bottom: 0;
+}
+
+.team-filter-item input {
+    accent-color: #00a8ff;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   RANKING
+========================================== */
+
+.country-ranking {
+    margin-top: 20px;
+
+    padding: 15px;
+
+    background: #0b1422;
+
+    border: 1px solid #263950;
+
+    border-radius: 8px;
+}
+
+.country-ranking h3 {
+    margin: 0 0 14px;
+
+    color: #00a8ff;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.ranking-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #203047;
+
+    color: #c4d1df;
+
+    font-size: 12px;
+}
+
+.ranking-item:last-child {
+    border-bottom: none;
+}
+
+.ranking-position {
+    color: #00a8ff;
+
+    font-weight: 900;
+}
+
+.ranking-value {
+    color: #e8f0fa;
+
+    font-weight: 800;
+}
+
+
+/* ==========================================
+   RANKING NOTICE
+========================================== */
+
+.ranking-notice {
+    margin-top: 12px;
+
+    color: #8498b1;
+
+    font-size: 10px;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   GENERAL RESULT ITEMS
+========================================== */
+
+.result-list {
     margin-top: 15px;
 }
 
-/* Footer */
+.result-list-item {
+    padding: 11px 0;
 
-footer {
-    height: 50px;
-    border-top: 1px solid #26344a;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #64758d;
-    font-size: 10px;
-    letter-spacing: 1px;
+    border-bottom: 1px solid #203047;
+
+    color: #b7c6d8;
+
+    font-size: 12px;
 }
 
-/* Responsive */
+.result-list-item:last-child {
+    border-bottom: none;
+}
 
-@media (max-width: 800px) {
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    width: 100%;
+
+    padding: 14px 20px;
+
+    background: #101827;
+
+    border-top: 1px solid #1d2b3e;
+
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+
+    color: #61758e;
+
+    font-size: 10px;
+
+    letter-spacing: 1.2px;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1000px) {
+
     .main-container {
-        grid-template-columns: 1fr;
-        padding: 15px;
+        grid-template-columns: 250px minmax(0, 1fr);
+
+        gap: 14px;
+
+        padding: 14px;
     }
 
     .sidebar {
-        width: 100%;
+        padding: 17px;
+    }
+
+    .map-section {
+        padding: 15px;
     }
 
     #map {
-        min-height: 400px;
+        min-height: 450px;
     }
 
-    .header {
-        padding: 0 15px;
-    }
-
-    .header-status {
-        display: none;
-    }
 }
 
-@media (max-width: 450px) {
-    .logo h1 {
-        font-size: 16px;
+
+@media (max-width: 700px) {
+
+    .header {
+        height: auto;
+        min-height: 72px;
+
+        padding: 13px 16px;
     }
 
     .logo-icon {
@@ -277,156 +992,69 @@ footer {
         height: 40px;
     }
 
-    .map-section {
+    .logo h1 {
+        font-size: 16px;
+    }
+
+    .logo p {
+        font-size: 8px;
+    }
+
+    .header-status {
+        font-size: 8px;
+    }
+
+    .main-container {
+        display: flex;
+        flex-direction: column;
+
         padding: 12px;
     }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .map-section {
+        width: 100%;
+    }
+
+    #map {
+        min-height: 420px;
+    }
+
+    .map-heading h2 {
+        font-size: 15px;
+    }
+
+    .map-heading p {
+        font-size: 9px;
+    }
+
 }
 
-/* Analysis Result */
 
-.result-item {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    margin: 15px 0;
-}
+@media (max-width: 420px) {
 
-.result-item span {
-    color: #71839c;
-    font-size: 10px;
-    letter-spacing: 1px;
-}
+    .header-status {
+        display: none;
+    }
 
-.result-item strong {
-    color: #e8edf5;
-    font-size: 13px;
-}
+    .map-heading {
+        align-items: flex-start;
+    }
 
-.result-message {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 20px;
-    padding: 12px;
-    background: #0b1d2c;
-    border: 1px solid #087db5;
-    border-radius: 5px;
-    color: #00a8ff;
-    font-size: 11px;
-}
+    .map-label {
+        font-size: 9px;
+    }
 
-.data-notice {
-    margin-top: 15px;
-    color: #899bb3;
-    font-size: 11px;
-    line-height: 1.8;
-}
+    #map {
+        min-height: 350px;
+    }
 
-/* =====================================
-   Team Map Markers
-===================================== */
+    .legend-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 
-.team-marker {
-    width: 17px;
-    height: 17px;
-    background: #00a8ff;
-    border: 3px solid #ffffff;
-    border-radius: 50%;
-    box-shadow: 0 0 12px #00a8ff;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.team-marker:hover {
-    transform: scale(1.5);
-    background: #00df9a;
-}
-
-/* Team Popup */
-
-.team-popup {
-    color: #182333;
-    min-width: 180px;
-    font-family: "Segoe UI", sans-serif;
-}
-
-.team-popup h3 {
-    font-size: 15px;
-    margin-bottom: 10px;
-}
-
-.team-popup p {
-    font-size: 12px;
-    margin: 6px 0;
-}
-
-.team-popup small {
-    display: block;
-    margin-top: 10px;
-    color: #d97706;
-    font-size: 10px;
-}
-
-/* =====================================
-   COUNTRY RANKING
-===================================== */
-
-.ranking-panel {
-    margin-top: 25px;
-    padding: 18px;
-    background: #101d2e;
-    border: 1px solid #1e3853;
-    border-radius: 8px;
-}
-
-.ranking-panel h3 {
-    color: #00a8ff;
-    font-size: 16px;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
-}
-
-.ranking-subtitle {
-    color: #8194ad;
-    font-size: 10px;
-    letter-spacing: 1px;
-    margin-bottom: 18px;
-}
-
-.ranking-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 13px 5px;
-    border-bottom: 1px solid #26364a;
-}
-
-.ranking-number {
-    color: #00a8ff;
-    font-weight: bold;
-    width: 28px;
-}
-
-.ranking-country {
-    color: #e8edf5;
-    font-size: 12px;
-    flex: 1;
-}
-
-.ranking-count {
-    color: #00df9a;
-    font-size: 11px;
-}
-
-.ranking-empty {
-    color: #899bb3;
-    font-size: 12px;
-    padding: 15px 0;
-}
-
-.ranking-notice {
-    color: #71839c;
-    font-size: 10px;
-    margin-top: 15px;
-    line-height: 1.6;
 }

@@ -1,4 +1,3 @@
-
 /* ==========================================
    FPS WORLD GIS
    Real Pro Team Database
@@ -996,41 +995,122 @@ function displayTeams() {
     console.log("Filtered teams:", filteredTeams.length);
 }
 
+
 // ==========================================
 // UPDATED DISPLAY CONTROL
+// PLAYER / TEAM / RANKING
 // ==========================================
 
 function updateMapDisplay() {
-    const gameSelect = document.getElementById("gameSelect");
-    const analysisSelect = document.getElementById("analysisSelect");
+
+    const gameSelect =
+        document.getElementById("gameSelect");
+
+    const analysisSelect =
+        document.getElementById("analysisSelect");
+
     const area = createRankingArea();
 
-    if (!gameSelect || !analysisSelect) return;
+    if (!gameSelect || !analysisSelect) {
+        return;
+    }
+
+    const selectedGame = gameSelect.value;
 
     const selectedAnalysis = analysisSelect.value;
 
+
+    // 地域フィルターを更新
     updateRegionFilter();
 
-    if (selectedAnalysis === "teams") {
-        if (area) area.style.display = "none";
+
+    // ======================================
+    // PLAYER DISTRIBUTION
+    // ======================================
+
+    if (selectedAnalysis === "players") {
+
+        clearTeamMarkers();
+
+        if (area) {
+            area.style.display = "none";
+        }
+
+        if (typeof showPlayerDistribution === "function") {
+
+            showPlayerDistribution(selectedGame);
+
+        }
+
+    }
+
+
+    // ======================================
+    // PRO TEAM DISTRIBUTION
+    // ======================================
+
+    else if (selectedAnalysis === "teams") {
+
+        if (typeof hidePlayerDistribution === "function") {
+
+            hidePlayerDistribution();
+
+        }
+
+        if (area) {
+            area.style.display = "none";
+        }
 
         displayTeams();
 
-    } else if (selectedAnalysis === "ranking") {
+    }
+
+
+    // ======================================
+    // COUNTRY RANKING
+    // ======================================
+
+    else if (selectedAnalysis === "ranking") {
+
+        if (typeof hidePlayerDistribution === "function") {
+
+            hidePlayerDistribution();
+
+        }
+
         clearTeamMarkers();
 
         if (area) {
             area.style.display = "block";
         }
 
-        displayRegionRanking(gameSelect.value);
+        displayRegionRanking(selectedGame);
 
-    } else {
+    }
+
+
+    // ======================================
+    // CONTINENT COMPARISON
+    // ======================================
+
+    else if (selectedAnalysis === "continent") {
+
+        if (typeof hidePlayerDistribution === "function") {
+
+            hidePlayerDistribution();
+
+        }
+
         clearTeamMarkers();
 
-        if (area) area.style.display = "none";
+        if (area) {
+            area.style.display = "none";
+        }
+
     }
+
 }
+
 
 // ==========================================
 // START FILTER SYSTEM

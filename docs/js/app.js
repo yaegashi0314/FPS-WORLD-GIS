@@ -1,150 +1,486 @@
 
-// ======================================
-// FPS WORLD GIS
-// Application Settings
-// ======================================
+/* ==========================================
+   FPS WORLD GIS
+   Application Settings
+========================================== */
 
-// ゲームごとの対応プラットフォーム
-// ※初期設定。正式な対応状況はデータ登録時に確認する。
-const gamePlatforms = {
-    valorant: ["PC", "PS5", "Xbox Series X|S"],
-    cs2: ["PC"],
-    apex: ["PC", "PS5", "Xbox", "Nintendo Switch"],
-    overwatch: ["PC", "PS5", "Xbox", "Nintendo Switch"],
-    r6: ["PC", "PS5", "Xbox"],
-    cod: ["PC", "PS5", "Xbox"]
-};
 
-// ゲームの表示名
+/* ==========================================
+   GAME SETTINGS
+========================================== */
+
 const gameNames = {
+
     valorant: "VALORANT",
+
     cs2: "Counter-Strike 2",
+
     apex: "Apex Legends",
+
     overwatch: "Overwatch 2",
+
     r6: "Rainbow Six Siege",
+
     cod: "Call of Duty"
+
 };
 
-// HTML要素の取得
-const gameSelect = document.getElementById("gameSelect");
-const platformSelect = document.getElementById("platformSelect");
-const analysisSelect = document.getElementById("analysisSelect");
-const searchButton = document.getElementById("searchButton");
 
-// 結果表示エリアを作成
-const resultArea = document.createElement("div");
+/* ==========================================
+   PLATFORM SETTINGS
+========================================== */
 
-resultArea.id = "analysisResult";
-resultArea.className = "sidebar-info";
+const gamePlatforms = {
 
-resultArea.innerHTML = `
-    <h3>ANALYSIS RESULT</h3>
-    <p>分析条件を選択して開始してください。</p>
-`;
+    valorant: ["PC"],
 
-document.querySelector(".sidebar").appendChild(resultArea);
+    cs2: ["PC"],
+
+    apex: ["PC"],
+
+    overwatch: ["PC"],
+
+    r6: ["PC"],
+
+    cod: ["PC"]
+
+};
 
 
-// ======================================
-// プラットフォーム選択の更新
-// ======================================
+/* ==========================================
+   HTML ELEMENTS
+========================================== */
 
-function updatePlatforms() {
+const gameSelect =
+    document.getElementById("gameSelect");
 
-    const selectedGame = gameSelect.value;
+const platformSelect =
+    document.getElementById("platformSelect");
 
-    // 現在の選択肢を削除
+const analysisSelect =
+    document.getElementById("analysisSelect");
+
+const searchButton =
+    document.getElementById("searchButton");
+
+const analysisResult =
+    document.getElementById("analysisResult");
+
+
+/* ==========================================
+   INITIAL SETTINGS
+========================================== */
+
+let currentGame = "valorant";
+
+let currentPlatform = "PC";
+
+let currentAnalysis = "players";
+
+
+/* ==========================================
+   GAME CHANGE
+========================================== */
+
+function updatePlatformOptions() {
+
+    const game = gameSelect.value;
+
+    const platforms =
+        gamePlatforms[game] || ["PC"];
+
     platformSelect.innerHTML = "";
 
-    // ゲームに対応したプラットフォームを取得
-    const platforms = gamePlatforms[selectedGame] || ["PC"];
-
-    // 選択肢を追加
     platforms.forEach(platform => {
 
-        const option = document.createElement("option");
+        const option =
+            document.createElement("option");
 
         option.value = platform;
+
         option.textContent = platform;
 
         platformSelect.appendChild(option);
 
     });
 
+    currentPlatform = platformSelect.value;
+
 }
 
-// ゲーム変更時に実行
-gameSelect.addEventListener("change", updatePlatforms);
+
+/* ==========================================
+   ANALYSIS NAME
+========================================== */
+
+function getAnalysisName(analysis) {
+
+    const names = {
+
+        players: "PLAYER DISTRIBUTION",
+
+        teams: "PRO TEAM DISTRIBUTION",
+
+        ranking: "COUNTRY RANKING",
+
+        continent: "CONTINENT COMPARISON"
+
+    };
+
+    return names[analysis] || analysis;
+
+}
 
 
-// ======================================
-// 分析処理
-// ======================================
+/* ==========================================
+   GAME NAME
+========================================== */
+
+function getSelectedGameName() {
+
+    return gameNames[currentGame] || currentGame;
+
+}
+
+
+/* ==========================================
+   RESULT DISPLAY
+========================================== */
+
+function showAnalysisResult() {
+
+    if (!analysisResult) {
+        return;
+    }
+
+    analysisResult.innerHTML = "";
+
+    const heading =
+        document.createElement("h3");
+
+    heading.textContent = "ANALYSIS RESULT";
+
+    const gameText =
+        document.createElement("p");
+
+    gameText.textContent =
+        "GAME: " + getSelectedGameName();
+
+    const platformText =
+        document.createElement("p");
+
+    platformText.textContent =
+        "PLATFORM: " + currentPlatform;
+
+    const analysisText =
+        document.createElement("p");
+
+    analysisText.textContent =
+        "ANALYSIS: " +
+        getAnalysisName(currentAnalysis);
+
+    analysisResult.appendChild(heading);
+
+    analysisResult.appendChild(gameText);
+
+    analysisResult.appendChild(platformText);
+
+    analysisResult.appendChild(analysisText);
+
+}
+
+
+/* ==========================================
+   MAP HEADING
+========================================== */
+
+function updateMapHeading(title, subtitle, label) {
+
+    const mapTitle =
+        document.getElementById("mapTitle");
+
+    const mapSubtitle =
+        document.getElementById("mapSubtitle");
+
+    const mapLabel =
+        document.getElementById("mapLabel");
+
+    if (mapTitle) {
+        mapTitle.textContent = title;
+    }
+
+    if (mapSubtitle) {
+        mapSubtitle.textContent = subtitle;
+    }
+
+    if (mapLabel) {
+        mapLabel.textContent = label;
+    }
+
+}
+
+
+/* ==========================================
+   RESET MAP DISPLAY
+========================================== */
+
+function resetMapDisplay() {
+
+    if (typeof hidePlayerDistribution === "function") {
+
+        hidePlayerDistribution();
+
+    }
+
+    if (typeof clearTeamMarkers === "function") {
+
+        clearTeamMarkers();
+
+    }
+
+    const countryInfo =
+        document.getElementById("countryInfo");
+
+    if (countryInfo) {
+        countryInfo.hidden = true;
+    }
+
+}
+
+
+/* ==========================================
+   START ANALYSIS
+========================================== */
 
 function startAnalysis() {
 
-    const game = gameSelect.value;
-    const platform = platformSelect.value;
-    const analysis = analysisSelect.value;
+    currentGame = gameSelect.value;
 
-    const gameName = gameNames[game];
+    currentPlatform = platformSelect.value;
 
-    // 分析名
-    const analysisNames = {
-        players: "プレイヤー分布",
-        teams: "プロチーム分布",
-        ranking: "国別ランキング",
-        continent: "大陸別比較"
-    };
+    currentAnalysis = analysisSelect.value;
 
-    const analysisName = analysisNames[analysis];
 
-    // 結果を表示
-    resultArea.innerHTML = `
-        <h3>ANALYSIS RESULT</h3>
+    console.log("================================");
 
-        <div class="result-item">
-            <span>GAME</span>
-            <strong>${gameName}</strong>
-        </div>
+    console.log("FPS WORLD GIS");
 
-        <div class="result-item">
-            <span>PLATFORM</span>
-            <strong>${platform}</strong>
-        </div>
+    console.log("GAME:", currentGame);
 
-        <div class="result-item">
-            <span>ANALYSIS</span>
-            <strong>${analysisName}</strong>
-        </div>
+    console.log("PLATFORM:", currentPlatform);
 
-        <div class="result-message">
-            <span class="status-dot"></span>
-            分析条件を設定しました。
-        </div>
+    console.log("ANALYSIS:", currentAnalysis);
 
-        <p class="data-notice">
-            現在、分析用データを準備中です。
-            データが登録されていない項目は
-            「データなし」として表示します。
-        </p>
-    `;
+    console.log("================================");
 
-    console.log("FPS WORLD GIS Analysis");
-    console.log("Game:", gameName);
-    console.log("Platform:", platform);
-    console.log("Analysis:", analysisName);
+
+    resetMapDisplay();
+
+
+    /* ======================================
+       PLAYER DISTRIBUTION
+    ====================================== */
+
+    if (currentAnalysis === "players") {
+
+        if (typeof showPlayerDistribution === "function") {
+
+            showPlayerDistribution(currentGame);
+
+        }
+
+        updateMapHeading(
+            "PLAYER DISTRIBUTION",
+            "GLOBAL PC PLAYER DISTRIBUTION",
+            "PLAYER VIEW"
+        );
+
+    }
+
+
+    /* ======================================
+       PRO TEAM DISTRIBUTION
+    ====================================== */
+
+    else if (currentAnalysis === "teams") {
+
+        updateMapHeading(
+            "PRO TEAM DISTRIBUTION",
+            "GLOBAL PROFESSIONAL TEAM DISTRIBUTION",
+            "TEAM VIEW"
+        );
+
+        if (typeof displayTeams === "function") {
+
+            displayTeams(currentGame);
+
+        } else if (typeof updateMapDisplay === "function") {
+
+            updateMapDisplay();
+
+        }
+
+    }
+
+
+    /* ======================================
+       COUNTRY RANKING
+    ====================================== */
+
+    else if (currentAnalysis === "ranking") {
+
+        updateMapHeading(
+            "COUNTRY RANKING",
+            "GLOBAL FPS COUNTRY RANKING",
+            "RANKING VIEW"
+        );
+
+        if (typeof displayCountryRanking === "function") {
+
+            displayCountryRanking(currentGame);
+
+        } else {
+
+            showMessage(
+                "COUNTRY RANKING",
+                "国別ランキング機能は次の処理で接続します。"
+            );
+
+        }
+
+    }
+
+
+    /* ======================================
+       CONTINENT COMPARISON
+    ====================================== */
+
+    else if (currentAnalysis === "continent") {
+
+        updateMapHeading(
+            "CONTINENT COMPARISON",
+            "GLOBAL CONTINENT ANALYSIS",
+            "CONTINENT VIEW"
+        );
+
+        if (typeof displayContinentComparison === "function") {
+
+            displayContinentComparison(currentGame);
+
+        } else {
+
+            showMessage(
+                "CONTINENT COMPARISON",
+                "大陸比較機能は次の処理で接続します。"
+            );
+
+        }
+
+    }
+
+
+    showAnalysisResult();
 
 }
 
-// 分析ボタン
-searchButton.addEventListener("click", startAnalysis);
+
+/* ==========================================
+   MESSAGE
+========================================== */
+
+function showMessage(title, message) {
+
+    if (!analysisResult) {
+        return;
+    }
+
+    analysisResult.innerHTML = "";
+
+    const heading =
+        document.createElement("h3");
+
+    heading.textContent = title;
+
+    const paragraph =
+        document.createElement("p");
+
+    paragraph.textContent = message;
+
+    analysisResult.appendChild(heading);
+
+    analysisResult.appendChild(paragraph);
+
+}
 
 
-// ======================================
-// 初期設定
-// ======================================
+/* ==========================================
+   GAME SELECT EVENT
+========================================== */
 
-updatePlatforms();
+gameSelect.addEventListener(
+    "change",
+    () => {
 
-console.log("FPS WORLD GIS Application Loaded");
+        updatePlatformOptions();
+
+        console.log(
+            "Selected Game:",
+            gameSelect.value
+        );
+
+    }
+);
+
+
+/* ==========================================
+   PLATFORM SELECT EVENT
+========================================== */
+
+platformSelect.addEventListener(
+    "change",
+    () => {
+
+        currentPlatform =
+            platformSelect.value;
+
+    }
+);
+
+
+/* ==========================================
+   ANALYSIS SELECT EVENT
+========================================== */
+
+analysisSelect.addEventListener(
+    "change",
+    () => {
+
+        currentAnalysis =
+            analysisSelect.value;
+
+    }
+);
+
+
+/* ==========================================
+   START BUTTON EVENT
+========================================== */
+
+searchButton.addEventListener(
+    "click",
+    startAnalysis
+);
+
+
+/* ==========================================
+   INITIALIZE
+========================================== */
+
+updatePlatformOptions();
+
+showAnalysisResult();
+
+
+console.log(
+    "FPS WORLD GIS Application Loaded"
+);
